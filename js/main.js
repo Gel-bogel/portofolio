@@ -1,5 +1,5 @@
 /* =========================================================
-   Data Analyst Portfolio — main.js
+   Data Analyst Portfolio: main.js
    ========================================================= */
 (() => {
   "use strict";
@@ -321,50 +321,50 @@
   const projects = [
     {
       title: "Sales Performance Dashboard", cat: "dashboard", label: "Dashboard",
-      desc: "Dashboard Power BI untuk memantau penjualan, margin, dan target per cabang secara real-time.",
-      problem: "Manajemen membutuhkan 2 hari untuk menyusun laporan penjualan bulanan secara manual dari banyak file Excel.",
-      result: "Laporan otomatis harian, waktu penyusunan turun 95%, dan keputusan stok jadi lebih cepat.",
+      desc: "Dashboard Power BI yang menampilkan penjualan, margin, dan target tiap cabang, diperbarui tiap jam.",
+      problem: "Manajemen menghabiskan 2 hari tiap bulan untuk menyalin angka dari puluhan file Excel ke satu laporan.",
+      result: "Laporan kini terbit otomatis tiap pagi. Tim memangkas waktu penyusunan 95% dan memesan stok dua hari lebih awal.",
       metric: ["95%", "lebih cepat"], tags: ["Power BI", "DAX", "SQL Server"], type: "line",
       data: [32, 38, 35, 46, 44, 52, 58, 55, 63, 70, 68, 78],
     },
     {
       title: "Customer Churn Analysis", cat: "analysis", label: "Analisis",
-      desc: "Analisis cohort dan segmentasi pelanggan untuk menemukan pemicu utama churn pada layanan berlangganan.",
-      problem: "Tingkat churn naik 4% dalam dua kuartal tanpa penyebab yang jelas.",
-      result: "Menemukan 3 segmen berisiko tinggi; kampanye retensi menurunkan churn 1.8 poin.",
+      desc: "Analisis cohort dan segmentasi pelanggan untuk mencari penyebab churn di layanan berlangganan.",
+      problem: "Churn naik 4% dalam dua kuartal, dan tim belum tahu penyebabnya.",
+      result: "Saya menemukan 3 segmen berisiko tinggi. Tim marketing menyasar mereka dengan kampanye retensi dan menurunkan churn 1.8 poin.",
       metric: ["-1.8pt", "churn rate"], tags: ["Python", "Pandas", "Seaborn"], type: "bar",
       data: [12, 10.5, 9.8, 9.1, 8.2, 7.4, 6.9, 6.3],
     },
     {
       title: "Demand Forecasting", cat: "ml", label: "Machine Learning",
       desc: "Model prediksi permintaan mingguan menggunakan time series & gradient boosting untuk 300+ SKU.",
-      problem: "Overstock dan stockout terjadi bersamaan karena perencanaan berbasis intuisi.",
+      problem: "Tim gudang memesan stok berdasarkan perkiraan kasar, jadi satu gudang kelebihan barang sementara gudang lain kehabisan.",
       result: "MAPE 8.7%, biaya persediaan turun 14% dalam 3 bulan pertama.",
       metric: ["8.7%", "MAPE"], tags: ["Python", "Prophet", "XGBoost"], type: "line",
       data: [40, 44, 41, 50, 53, 49, 58, 62, 60, 66, 71, 69],
     },
     {
       title: "Marketing Funnel & A/B Test", cat: "analysis", label: "Analisis",
-      desc: "Evaluasi funnel akuisisi dan uji A/B halaman checkout dengan pengujian signifikansi statistik.",
-      problem: "Drop-off besar di tahap checkout, tim tidak yakin variasi desain mana yang lebih baik.",
-      result: "Variasi B menang signifikan (p = 0.012) dan menaikkan konversi 12%.",
+      desc: "Evaluasi funnel akuisisi dan uji A/B halaman checkout dengan uji signifikansi.",
+      problem: "30% pengunjung keluar di halaman checkout, dan tim product belum tahu desain mana yang lebih baik.",
+      result: "Variasi B menang (p = 0.012) dan menaikkan konversi 12%.",
       metric: ["+12%", "konversi"], tags: ["SQL", "Statistik", "BigQuery"], type: "bar",
       data: [100, 72, 48, 31, 22],
     },
     {
       title: "HR Attrition Dashboard", cat: "dashboard", label: "Dashboard",
       desc: "Dashboard Tableau interaktif untuk tim HR: turnover, kepuasan kerja, dan risiko resign.",
-      problem: "HR tidak memiliki visibilitas terpadu terhadap data karyawan dari 4 sistem berbeda.",
-      result: "Satu sumber kebenaran untuk 1.200 karyawan; turnover turun 6% YoY.",
+      problem: "Data karyawan tersebar di 4 sistem, jadi HR butuh seminggu untuk menyusun satu laporan turnover.",
+      result: "Tim HR kini membuka data 1.200 karyawan di satu dashboard. Turnover turun 6% YoY.",
       metric: ["-6%", "turnover"], tags: ["Tableau", "SQL", "ETL"], type: "doughnut",
       data: [46, 28, 16, 10],
     },
     {
       title: "Customer Segmentation (RFM + K-Means)", cat: "ml", label: "Machine Learning",
       desc: "Segmentasi pelanggan e-commerce berdasarkan Recency, Frequency, Monetary dan clustering K-Means.",
-      problem: "Semua pelanggan menerima promo yang sama sehingga ROI kampanye rendah.",
-      result: "5 segmen persona; ROI kampanye email naik 2.3×.",
-      metric: ["2.3×", "ROI"], tags: ["Python", "Scikit-learn", "RFM"], type: "scatter",
+      problem: "Toko mengirim promo yang sama ke seluruh pelanggan, dan ROI kampanye email hanya 1.4×.",
+      result: "Saya membagi pelanggan ke 5 segmen. Tim CRM menulis promo per segmen dan ROI email naik ke 3.2×.",
+      metric: ["3.2×", "ROI email"], tags: ["Python", "Scikit-learn", "RFM"], type: "scatter",
       data: null,
     },
   ];
@@ -613,7 +613,7 @@
   });
 
   const setTrend = (el, now, before, suffix = "%") => {
-    if (!before) { el.textContent = "vs. periode lalu: —"; el.className = ""; return; }
+    if (!before) { el.textContent = "belum ada pembanding"; el.className = ""; return; }
     const diff = ((now - before) / before) * 100;
     el.textContent = `${diff >= 0 ? "▲" : "▼"} ${Math.abs(diff).toFixed(1)}${suffix} vs. sebelumnya`;
     el.className = diff >= 0 ? "up" : "down";
@@ -743,7 +743,7 @@
     const btn = $("#submitBtn");
     btn.classList.add("is-loading");
     btn.disabled = true;
-    // Simulated send — connect to a form service (Formspree, EmailJS, etc.) for real delivery.
+    // Simulated send. Connect to a form service (Formspree, EmailJS, etc.) for real delivery.
     setTimeout(() => {
       btn.classList.remove("is-loading");
       btn.disabled = false;
